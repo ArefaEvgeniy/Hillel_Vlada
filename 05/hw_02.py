@@ -5,37 +5,24 @@
 
 
 while True:
-    task = input("Давай считать: ")
+    first_number = int(input("input the first number: "))
+    second_number = int(input("input the second number: "))
+    action = input("input the sign for calculation action: ")
 
-    if "+" in task:
-        a, b = task.split("+")
-        a = float(a)
-        b = float(b)
-        print("Ответ: ", f"{a + b:g}")
-
-    elif "-" in task:
-        a, b = task.split("-")
-        a = float(a)
-        b = float(b)
-        print("Ответ: ", f"{a - b:g}")
-
-    elif "*" in task:
-        a, b = task.split("*")
-        a = float(a)
-        b = float(b)
-        print("Ответ: ", f"{a * b:g}")
-
-    elif "/" in task:
-        a, b = task.split("/")
-        a = float(a)
-        b = float(b)
-
-        if b != 0:
-            print("Ответ: ", f"{a / b:g}")
+    if action == "+":
+        print("a + b =", first_number + second_number)
+    elif action == "-":
+        print("a - b =", first_number - second_number)
+    elif action == "*":
+        print("a * b =", first_number * second_number)
+    elif action == "/":
+        if second_number == 0:
+            print("The denominator can't be 0. Calculation can't be done")
         else:
-            print("на ноль делить нельзя")
+            print("a / b =", first_number / second_number)
+    else:
+        print("Please choose one of the following simbols for calculation: +, -, *, /")
 
-    answer = input("Дальше? y/n: ")
-
-    if answer != "y":
+    answer = input("Do you want continue? (yes/y)").lower()
+    if answer not in ('yes', 'y'):
         break

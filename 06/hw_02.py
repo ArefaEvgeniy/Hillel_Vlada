@@ -15,9 +15,30 @@
 # 0 -> 0 днів, 00:00:00
 # 224930 -> 2 дні, 14:28:50
 # 466289 -> 5 днів, 09:31:29
-# 950400 -> 12 днів, 00:00:00
+# 950400 -> 11 днів, 00:00:00
 # 1209600 -> 14 днів, 00:00:00
 # 1900800 - > 22 дні, 00:00:00
 # 8639999 -> 99 днів, 23:59:59
 # 22493 -> 0 днів, 06:14:53
 # 7948799 -> 91 день, 23:59:59
+
+
+user_num = int(input('Input number less or equal then 8640000: '))
+
+seconds_tpl = divmod(user_num, 60)
+minutes_tpl = divmod(seconds_tpl[0], 60)
+hours_tpl = divmod(minutes_tpl[0], 24)
+
+seconds = str(seconds_tpl[1]).zfill(2)
+minutes = str(minutes_tpl[1]).zfill(2)
+hours = str(hours_tpl[1]).zfill(2)
+days = str(hours_tpl[0])
+
+if days[-1] not in ('1', '2', '3', '4') or (len(days) > 1 and days[-2] == '1'):
+    word_days = 'днів'
+elif days[-1] == '1':
+    word_days = 'день'
+else:
+    word_days = 'дні'
+
+print(days, word_days + ",", hours + ":" + minutes + ":" + seconds)
