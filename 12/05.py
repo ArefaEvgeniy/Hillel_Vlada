@@ -24,3 +24,4 @@ auto_2 = Auto("Honda", "Blue", 2021)
 
 print(auto_1.get_info())
 print(auto_2.get_info())
+print(auto_1.model)
